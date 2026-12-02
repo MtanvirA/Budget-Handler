@@ -1,0 +1,3 @@
+@page "/transactions"
+@inject BudgetStore Store
+<PageTitle>Budgetly | Transactions</PageTitle><section class="page-title"><p class="eyebrow red">02 // Ledger</p><h1>All transactions</h1><p>Every movement in your account, in one clean place.</p></section><section class="panel ledger"><div class="ledger-head"><span>Date</span><span>Description</span><span>Category</span><span>Amount</span></div>@foreach (var item in Store.Items) { <div class="ledger-row"><span>@item.Date.ToString("dd MMM yyyy")</span><strong>@item.Description</strong><span>@item.Category</span><b class="@(item.Type == "Income" ? "income" : "")">@(item.Type == "Income" ? "+" : "-")@Store.Currency @item.Amount.ToString("N0")</b></div> }</section>

@@ -1,0 +1,13 @@
+@page "/reports"
+@inject BudgetStore Store
+@inject IJSRuntime JS
+<PageTitle>Budgetly | Reports</PageTitle>
+<section id="report" class="report">
+<div class="report-head"><div><p class="eyebrow red">Monthly budget plan</p><h1>December 2026</h1><p>Prepared for Tanvir Anjum</p></div><div><p class="eyebrow">Total balance</p><h2>@Store.Currency @Store.Balance.ToString("N0")</h2><p>Bangladeshi Taka (BDT)</p></div></div>
+<section class="report-metrics"><div><p>Income</p><b>@Store.Currency @Store.Income.ToString("N0")</b></div><div><p>Expenses</p><b>@Store.Currency @Store.Expenses.ToString("N0")</b></div><div><p>Remaining</p><b>@Store.Currency @Store.Balance.ToString("N0")</b></div></section>
+<section class="report-section"><p class="eyebrow red">01 // Spending by category</p><h2>Where the money goes</h2>@foreach (var item in Store.CategoryTotals) { <div class="report-line"><span>@item.Key</span><div><i style="width:@(Store.Expenses == 0 ? 0 : item.Value / Store.Expenses * 100)%"></i></div><b>@Store.Currency @item.Value.ToString("N0")</b></div> }</section>
+<section class="report-section"><p class="eyebrow red">02 // Itemised budget</p><h2>Transaction ledger</h2><table><thead><tr><th>Date</th><th>Item</th><th>Category</th><th>Amount</th></tr></thead><tbody>@foreach (var item in Store.Items) { <tr><td>@item.Date.ToString("dd MMM")</td><td>@item.Description</td><td>@item.Category</td><td>@(item.Type == "Income" ? "+" : "-")@Store.Currency @item.Amount.ToString("N0")</td></tr> }</tbody></table></section>
+<footer>budgetly · Every taka accounted for</footer>
+</section>
+<div class="report-actions"><button class="primary" @onclick="Print">Download PDF report</button><p>Uses your browser's native “Save as PDF” dialog for a print-perfect report.</p></div>
+@code { private async Task Print() => await JS.InvokeVoidAsync("budgetly.printReport"); }
