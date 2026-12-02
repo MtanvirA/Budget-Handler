@@ -1,1 +1,3 @@
 window.budgetly={save:function(items){localStorage.setItem('budgetly-transactions',JSON.stringify(items));},printReport:function(){window.print();}};
+document.addEventListener('pointermove',function(event){document.body.style.setProperty('--pointer-x',event.clientX+'px');document.body.style.setProperty('--pointer-y',event.clientY+'px');});
+document.addEventListener('pointerdown',function(event){var ripple=document.createElement('span');ripple.className='cursor-ripple';ripple.style.left=event.clientX+'px';ripple.style.top=event.clientY+'px';document.body.appendChild(ripple);ripple.addEventListener('animationend',function(){ripple.remove();});});

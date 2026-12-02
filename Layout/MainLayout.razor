@@ -1,2 +1,9 @@
-﻿@inherits LayoutComponentBase
-<div class="app-shell"><aside class="sidebar"><a class="brand" href="/"><span class="brand-mark">B</span><span>budget<span>ly</span></span></a><nav><NavLink href="/" Match="NavLinkMatch.All"><span>01</span> Overview</NavLink><NavLink href="/transactions"><span>02</span> Transactions</NavLink><NavLink href="/reports"><span>03</span> Reports</NavLink></nav><div class="sidebar-foot"><div class="user-dot">TA</div><div><strong>Tanvir Anjum</strong><small>Personal workspace</small></div></div></aside><main><header class="topbar"><p><span class="eyebrow">Personal finance</span><br />Every taka, accounted for.</p><button class="icon-button" aria-label="Notifications">⌁</button></header><article class="content">@Body</article></main></div>
+@inherits LayoutComponentBase
+<div class="app-shell">
+    <header class="site-header">
+        <a class="brand" href="/"><span class="brand-mark">B</span><span>budget<span>ly</span></span></a>
+        <nav aria-label="Main navigation"><NavLink href="/" Match="NavLinkMatch.All">Overview</NavLink><NavLink href="/transactions">Transactions</NavLink><NavLink href="/reports">Reports</NavLink></nav>
+        <div class="header-actions"><span class="header-tag">Personal finance</span><button class="icon-button" aria-label="Notifications">⌁</button><div class="user-dot" title="Tanvir Anjum">TA</div></div>
+    </header>
+    <main><article class="content">@Body</article></main>
+</div>
